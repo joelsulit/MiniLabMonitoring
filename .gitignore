@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+# keep real credentials out of Git: commit appsettings.example.json instead
+appsettings.json

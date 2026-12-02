@@ -1,0 +1,62 @@
+<UserControl x:Class="MiniLabMonitoring.Views.ReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MiniLabMonitoring.Views">
+    <Grid Margin="32,28,32,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- page header -->
+        <StackPanel>
+            <TextBlock x:Name="txtTitle" Text="Reports" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Choose a report, set the filters, then generate it. Export to CSV to open it in Excel. Each laboratory has its own table: use the tabs." Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+
+        <!-- filters -->
+        <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,0,0,26">
+            <WrapPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Report"/>
+                <ComboBox x:Name="cboReport" Style="{StaticResource FilterCombo}" Width="313" SelectionChanged="Report_Changed"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Laboratory"/>
+                <ComboBox x:Name="cboLab" Style="{StaticResource FilterCombo}" Width="212"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Status filter"/>
+                <ComboBox x:Name="cboStatus" Style="{StaticResource FilterCombo}" Width="201"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="From date"/>
+                <DatePicker x:Name="dpFrom" Style="{StaticResource FilterDate}" Width="168"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="To date"/>
+                <DatePicker x:Name="dpTo" Style="{StaticResource FilterDate}" Width="168"/>
+            </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- actions, grouped by purpose -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,16">
+            <TextBlock x:Name="txtSummary" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,12" Style="{StaticResource FieldLabel}"/>
+            <WrapPanel>
+            <Button Content="Generate report" Style="{StaticResource PrimaryButton}" Click="Generate_Click"/>
+            <Button Content="Export to CSV" Style="{StaticResource SecondaryButton}" Click="Export_Click"/>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- results -->
+        <Border Grid.Row="3" Style="{StaticResource Panel}" Padding="0">
+            <Grid>
+                <local:LabTables x:Name="grid" EmptyMessage="Press Generate report to see the results here."/>
+
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

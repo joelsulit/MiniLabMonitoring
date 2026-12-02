@@ -1,0 +1,40 @@
+<Window x:Class="MiniLabMonitoring.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        FontFamily="Segoe UI" FontSize="15"
+        Title="Sign in - PLV-CEIT Lab Monitoring" Width="1000" Height="620" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="500"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="{StaticResource NavyBrush}">
+            <StackPanel VerticalAlignment="Center" Margin="64">
+                <TextBlock Text="PLV-CEIT" FontSize="44" FontWeight="Bold" Foreground="White"/>
+                <Border Width="56" Height="4" Background="{StaticResource TealBrush}" HorizontalAlignment="Left" Margin="0,12,0,18"/>
+                <TextBlock Text="Computer Laboratory Equipment Monitoring and Technical Reporting System"
+                           FontSize="18" Foreground="{StaticResource TealLightBrush}" TextWrapping="Wrap"/>
+                <TextBlock Text="Track equipment, report problems, record repairs and review laboratory schedules."
+                           FontSize="15" Foreground="#AAB7C8" TextWrapping="Wrap" Margin="0,22,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="64,0">
+            <TextBlock Text="Welcome back" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Sign in with your account to continue." Style="{StaticResource PageSubtitle}" Margin="0,0,0,34"/>
+
+            <TextBlock Text="Username" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="txtUsername" Height="46" Padding="12,0" VerticalContentAlignment="Center" Margin="0,6,0,22"/>
+
+            <TextBlock Text="Password" Style="{StaticResource FieldLabel}"/>
+            <PasswordBox x:Name="txtPassword" Height="46" Padding="12,0" VerticalContentAlignment="Center" Margin="0,6,0,16"/>
+
+            <TextBlock x:Name="txtError" Foreground="{StaticResource DangerBrush}" TextWrapping="Wrap" MinHeight="20" Margin="0,0,0,12"/>
+
+            <Button x:Name="btnLogin" Content="Sign in" Style="{StaticResource PrimaryButton}" Height="48" Margin="0,0,0,14" IsDefault="True" Click="Login_Click"/>
+            <Button Content="Exit" Style="{StaticResource SecondaryButton}" Height="48" Margin="0" Click="Exit_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

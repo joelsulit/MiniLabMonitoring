@@ -1,0 +1,39 @@
+<UserControl x:Class="MiniLabMonitoring.Views.LaboratoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="32,28,32,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- page header -->
+        <StackPanel>
+            <TextBlock Text="Laboratory List" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Your laboratories at a glance. Double-click a row to open its equipment, schedule, reports and maintenance." Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+
+        <!-- actions, grouped by purpose -->
+        <DockPanel Grid.Row="1" Margin="0,0,0,16">
+            <TextBlock x:Name="txtCount" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,12" Style="{StaticResource FieldLabel}"/>
+            <WrapPanel>
+            <Button x:Name="btnAdd" Content="Add laboratory" Style="{StaticResource PrimaryButton}" Click="Add_Click"/>
+            <Button x:Name="btnEdit" Content="Edit" Style="{StaticResource SecondaryButton}" Click="Edit_Click"/>
+            <Border Style="{StaticResource ToolbarDivider}"/>
+            <Button Content="View details" Style="{StaticResource SecondaryButton}" Click="Details_Click"/>
+            <Button x:Name="btnAssign" Content="Assign equipment" Style="{StaticResource SecondaryButton}" Click="Assign_Click"/>
+            <Border Style="{StaticResource ToolbarDivider}"/>
+            <Button Content="Refresh" Style="{StaticResource SecondaryButton}" Click="Refresh_Click"/>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- results -->
+        <Border Grid.Row="2" Style="{StaticResource Panel}" Padding="0">
+            <Grid>
+                <DataGrid x:Name="grid" MouseDoubleClick="Grid_DoubleClick"/>
+                <TextBlock x:Name="txtEmpty" Style="{StaticResource EmptyState}" Text="No laboratories to show." Visibility="Collapsed"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

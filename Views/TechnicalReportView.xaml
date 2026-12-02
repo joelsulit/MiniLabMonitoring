@@ -1,0 +1,65 @@
+<UserControl x:Class="MiniLabMonitoring.Views.TechnicalReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:MiniLabMonitoring.Views">
+    <Grid Margin="32,28,32,22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- page header -->
+        <StackPanel>
+            <TextBlock Text="Technical Reports" Style="{StaticResource PageTitle}"/>
+            <TextBlock Text="Problems reported on laboratory equipment, followed from submission to resolution. Each laboratory has its own table: use the tabs." Style="{StaticResource PageSubtitle}"/>
+        </StackPanel>
+
+        <!-- filters -->
+        <Border Grid.Row="1" Style="{StaticResource Panel}" Margin="0,0,0,26">
+            <WrapPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Search"/>
+                <TextBox x:Name="txtSearch" Style="{StaticResource FilterTextBox}" Width="268" ToolTip="Issue title, asset tag or equipment name"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Laboratory"/>
+                <ComboBox x:Name="cboLab" Style="{StaticResource FilterCombo}" Width="212"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Status"/>
+                <ComboBox x:Name="cboStatus" Style="{StaticResource FilterCombo}" Width="179"/>
+            </StackPanel>
+            <StackPanel Style="{StaticResource FilterGroup}">
+                <TextBlock Style="{StaticResource FieldLabel}" Text="Priority"/>
+                <ComboBox x:Name="cboPriority" Style="{StaticResource FilterCombo}" Width="179"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" Margin="0,0,0,18">
+                <Button Content="Search" Style="{StaticResource FilterButton}" Click="Search_Click"/>
+                <Button Content="Clear" Style="{StaticResource FilterButtonSecondary}" Click="Clear_Click"/>
+            </StackPanel>
+            </WrapPanel>
+        </Border>
+
+        <!-- actions, grouped by purpose -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,16">
+            <TextBlock x:Name="txtCount" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,12" Style="{StaticResource FieldLabel}"/>
+            <WrapPanel>
+            <Button x:Name="btnNew" Content="Submit report" Style="{StaticResource PrimaryButton}" Click="New_Click"/>
+            <Button Content="View details and history" Style="{StaticResource SecondaryButton}" Click="Details_Click"/>
+            <Border Style="{StaticResource ToolbarDivider}"/>
+            <Button x:Name="btnAssign" Content="Assign technician" Style="{StaticResource SecondaryButton}" Click="Assign_Click"/>
+            <Button x:Name="btnStatus" Content="Change status" Style="{StaticResource SecondaryButton}" Click="Status_Click"/>
+            </WrapPanel>
+        </DockPanel>
+
+        <!-- results -->
+        <Border Grid.Row="3" Style="{StaticResource Panel}" Padding="0">
+            <Grid>
+                <local:LabTables x:Name="grid" EmptyMessage="No reports match your filters."/>
+
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
